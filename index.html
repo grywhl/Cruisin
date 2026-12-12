@@ -3,28 +3,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Puffin’ USA</title>
+  <title>Cruis'n' Public Radio</title>
   <style>
     html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; background: black; }
     canvas { display: block; width: 100%; height: 100%; outline: none; touch-action: none; }
-    .error { position: absolute; inset: 0; margin: 0; padding: 24px; color: white; background: black; font: 1rem/1.5 system-ui, sans-serif; }
   </style>
 </head>
 <body>
-  <canvas id="canvas" tabindex="0" aria-label="Puffin’ USA driving game"></canvas>
-  <p id="error" class="error" role="alert" hidden></p>
-  <noscript><p class="error">Enable JavaScript to play Puffin’ USA.</p></noscript>
+  <canvas id="canvas" tabindex="0" aria-label="Cruis'n' Public Radio driving game"></canvas>
   <script>
     const canvas = document.getElementById('canvas');
-    function showError(message) {
-      const error = document.getElementById('error');
-      error.textContent = message;
-      error.hidden = false;
-    }
     canvas.addEventListener('pointerdown', () => canvas.focus({ preventScroll: true }));
     canvas.addEventListener('contextmenu', event => event.preventDefault());
-    canvas.addEventListener('webglcontextcreationerror', () => showError('Puffin needs WebGL. Enable graphics acceleration in your browser and reload.'));
-    canvas.addEventListener('webglcontextlost', () => showError('Graphics were interrupted. Reload to play again.'));
+    canvas.addEventListener('webglcontextcreationerror', event => console.error('WebGL initialization failed', event.statusMessage));
+    canvas.addEventListener('webglcontextlost', () => console.error('WebGL context lost'));
     // Race is steered by tracing the line ahead; ?drift starts it with drift
     // steering instead. ?slowmo=0.6 sets how fast the race runs while a
     // finger draws (1 for full speed).
@@ -32,12 +24,8 @@
     if (query.has('drift')) args.push('--drift');
     else if (query.has('trace')) args.push('--trace');
     if (query.has('slowmo')) args.push('--trace-slowmo', query.get('slowmo'));
-    var Module = {
-      canvas,
-      arguments: args,
-      onAbort: () => showError('Puffin could not start. Reload this page in a browser with WebGL enabled.')
-    };
+    var Module = { canvas, arguments: args };
   </script>
-  <script src="./puffin.js" onerror="showError('The game could not be downloaded. Reload to try again.')"></script>
+  <script src="./elidn.js"></script>
 </body>
 </html>
